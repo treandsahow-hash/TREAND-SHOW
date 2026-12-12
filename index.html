@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تريند شو - Trend Show</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111111;
+            color: #ffffff;
+            margin: 0;
+            padding: 30px;
+            text-align: center;
+        }
+        .card {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: #1c1c1c;
+            padding: 35px;
+            border-radius: 14px;
+        }
+        h1 {
+            margin-top: 0;
+            font-size: 34px;
+        }
+        p {
+            color: #cccccc;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        .tag {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 18px;
+            background-color: #ffffff;
+            color: #111111;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .nav-links {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #ffffff;
+            color: #111111;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .top-bar {
+            max-width: 1000px;
+            margin: 0 auto 30px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1c1c1c;
+            padding: 15px 25px;
+            border-radius: 10px;
+        }
+        .back-btn {
+            background-color: #ffffff;
+            color: #111111;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .gallery {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .item {
+            background-color: #1c1c1c;
+            padding: 18px;
+            border-radius: 12px;
+        }
+        .item img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #2a2a2a;
+        }
+        .hidden {
+            display: none;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        .modal.hidden {
+            display: none;
+        }
+        .modal img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="home-section" class="card">
+        <h1>تريند شو - Trend Show</h1>
+        <p>أهلاً بك في متجر تريند شو للملابس العصرية والـ Streetwear. اختر القسم اللي حابب تبدأ بيه.</p>
+        <div class="tag">أحدث كوليكشن متاح الآن</div>
+
+        <div class="nav-links">
+            <button type="button" onclick="openAnime()" class="btn">الأنمي</button>
+        </div>
+    </div>
+
+    <!-- قسم الأنمي داخل نفس الصفحة -->
+    <div id="anime-section" class="hidden">
+        <div class="top-bar">
+            <button type="button" onclick="openHome()" class="back-btn">→ رجوع للرئيسية</button>
+            <h2>الأنمي (اضغط على أي صورة لتكبيرها)</h2>
+        </div>
+
+        <div class="gallery">
+            <div class="item">
+                <img src="https://i.postimg.cc/xTdLGQsx/IMG-20261028-WA0000.jpg" onclick="zoomImage(this.src)" alt="هودي أوبيتو">
+                <h3>هودي أوبيتو (OBITO)</h3>
+                <p>ميلتون قطن 100% — طباعة عالية الجودة</p>
+            </div>
+
+            <div class="item">
+                <img src="https://i.postimg.cc/Y2dWCVpG/IMG-20261028-WA0001.jpg" onclick="zoomImage(this.src)" alt="هودي توجي">
+                <h3>هودي توجي (SORCERER KILLER)</h3>
+                <p>ميلتون قطن 100% — تصميم حصري</p>
+            </div>
+
+            <div class="item">
+                <img src="https://i.postimg.cc/vZVgXZ59/IMG-20261028-WA0002.jpg" onclick="zoomImage(this.src)" alt="هودي غوجو">
+                <h3>هودي غوجو (LIMITLESS)</h3>
+                <p>ميلتون قطن 100% — إصدار محدود</p>
+            </div>
+
+            <div class="item">
+                <img src="https://i.postimg.cc/tTXsXdwh/IMG-20261028-WA0005.jpg" onclick="zoomImage(this.src)" alt="هودي جوجوتسو كايسن">
+                <h3>هودي جوجوتسو كايسن</h3>
+                <p>ميلتون قطن 100% — ستريت وير</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تكبير الصورة -->
+    <div id="image-modal" class="modal hidden" onclick="closeZoom()">
+        <img id="modal-img" src="" alt="معاينة الصورة">
+    </div>
+
+    <script>
+        function openAnime() {
+            document.getElementById("home-section").classList.add("hidden");
+            document.getElementById("anime-section").classList.remove("hidden");
+        }
+
+        function openHome() {
+            document.getElementById("anime-section").classList.add("hidden");
+            document.getElementById("home-section").classList.remove("hidden");
+        }
+
+        function zoomImage(src) {
+            document.getElementById("modal-img").src = src;
+            document.getElementById("image-modal").classList.remove("hidden");
+        }
+
+        function closeZoom() {
+            document.getElementById("image-modal").classList.add("hidden");
+        }
+    </script>
+
+</body>
+</html>

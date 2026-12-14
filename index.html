@@ -1,206 +1,991 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <title>تريند شو - Trend Show</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #111111;
-            color: #ffffff;
-            margin: 0;
-            padding: 30px;
-            text-align: center;
-        }
-        .card {
-            max-width: 650px;
-            margin: 0 auto;
-            background-color: #1c1c1c;
-            padding: 35px;
-            border-radius: 14px;
-        }
-        h1 {
-            margin-top: 0;
-            font-size: 34px;
-        }
-        p {
-            color: #cccccc;
-            line-height: 1.8;
-            font-size: 16px;
-        }
-        .tag {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 8px 18px;
-            background-color: #ffffff;
-            color: #111111;
-            border-radius: 8px;
-            font-weight: bold;
-        }
-        .nav-links {
-            margin-top: 25px;
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .btn {
-            display: inline-block;
-            padding: 12px 24px;
-            background-color: #ffffff;
-            color: #111111;
-            text-decoration: none;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        .top-bar {
-            max-width: 1000px;
-            margin: 0 auto 30px auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: #1c1c1c;
-            padding: 15px 25px;
-            border-radius: 10px;
-        }
-        .back-btn {
-            background-color: #ffffff;
-            color: #111111;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        .gallery {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-        .item {
-            background-color: #1c1c1c;
-            padding: 18px;
-            border-radius: 12px;
-        }
-        .item img {
-            width: 100%;
-            height: 270px;
-            object-fit: cover;
-            border-radius: 8px;
-            cursor: pointer;
-            background-color: #2a2a2a;
-        }
-        .hidden {
-            display: none;
-        }
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 999;
-        }
-        .modal.hidden {
-            display: none;
-        }
-        .modal img {
-            max-width: 90%;
-            max-height: 85%;
-            border-radius: 10px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تريند شو - Trend Show</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: rgba(255, 255, 255, 0.06);
+      --text: #e9eefc;
+      --muted: rgba(233, 238, 252, 0.72);
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", "Tajawal", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      direction: rtl;
+      background:
+        radial-gradient(1200px 600px at 20% 0%, rgba(124, 58, 237, 0.35), transparent 60%),
+        radial-gradient(900px 500px at 85% 20%, rgba(99, 102, 241, 0.16), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 18, 32, 0.75);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .brand h1 span {
+      color: #a78bfa;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cart-btn {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      transition: 0.2s ease;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(167, 139, 250, 0.7);
+      background: rgba(124, 58, 237, 0.16);
+    }
+
+    .cart-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .container {
+      width: min(1120px, 92vw);
+      margin: 26px auto;
+      flex: 1;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-text,
+    .hero-card {
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.035);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-text h2 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .hero-text p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s ease;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn.active {
+      background: rgba(124, 58, 237, 0.32);
+      border-color: #a78bfa;
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #5b21b6);
+      border-color: rgba(167, 139, 250, 0.65);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--primary-hover), #4c1d95);
+    }
+
+    .hero-card .tag {
+      display: inline-block;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      color: #e9d5ff;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .hero-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .collection {
+      margin-bottom: 36px;
+    }
+
+    .collection.hidden {
+      display: none;
+    }
+
+    .collection-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .hint {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-chip:hover,
+    .filter-chip.active {
+      color: #fff;
+      background: rgba(124, 58, 237, 0.3);
+      border-color: #a78bfa;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 1050px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .product {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.035);
+      overflow: hidden;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product:hover {
+      transform: translateY(-4px);
+      border-color: rgba(167, 139, 250, 0.45);
+    }
+
+    .product img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .product h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .price {
+      font-weight: 800;
+      color: #c4b5fd;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .product p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .product-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .footer {
+      padding: 24px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+      background: rgba(11, 18, 32, 0.65);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .footer-link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-link:hover {
+      color: #c4b5fd;
+    }
+
+    .wa-link {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 18, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(500px, 100%);
+      background: #111a2e;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .sizes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .size-option {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    .size-option.active {
+      background: var(--primary);
+      border-color: #c4b5fd;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 10px;
+    }
+
+    .cart-item-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .cart-item-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .remove-btn {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #14223d;
+      border: 1px solid rgba(167, 139, 250, 0.6);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
 </head>
-<body>
 
-    <!-- الصفحة الرئيسية -->
-    <div id="home-section" class="card">
-        <h1>تريند شو - Trend Show</h1>
-        <p>أهلاً بك في متجر تريند شو للملابس العصرية والـ Streetwear. اختر القسم اللي حابب تبدأ بيه.</p>
-<div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: nowrap; margin-top: 12px;">
-    <span style="padding: 8px 14px; background-color: #ffffff; color: #111111; border-radius: 8px; font-weight: bold; font-size: 14px; white-space: nowrap;">أحدث كوليكشن متاح الآن</span>
-    <a href="https://www.instagram.com/treandshow/" target="_blank" style="padding: 8px 14px; background-color: #E1306C; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 14px; white-space: nowrap;">تابعنا على انستجرام الآن</a>
-</div>
-     
-
-        <div class="nav-links">
-            <button type="button" onclick="openAnime()" class="btn">الأنمي</button>
-        </div>
+<body id="top">
+  <header class="topbar">
+    <div class="brand">
+      <h1>تريند شو <span>Trend Show</span></h1>
+      <p class="subtitle">متجر تريند شو للملابس العصرية والـ Streetwear</p>
     </div>
 
-    <!-- قسم الأنمي داخل نفس الصفحة -->
-    <div id="anime-section" class="hidden">
-        <div class="top-bar">
-            <button type="button" onclick="openHome()" class="back-btn">→ رجوع للرئيسية</button>
-            <h2>الأنمي (هتلاقي كل اللي بتدور علية في خيالك من عالم الأنمي)</h2>
-        </div>
-
-        <div class="gallery">
-            <div class="item">
-                <img src="https://i.postimg.cc/xTdLGQsx/IMG-20261028-WA0000.jpg" onclick="zoomImage(this.src)" alt="هودي أوبيتو">
-                <h3>هودي أوبيتو (OBITO)</h3>
-                <p>ميلتون قطن 100% — طباعة عالية الجودة</p>
-<a href="https://wa.me/201221394660?text=السلام%20عليكم،%20عايز%20أطلب%20هودي%20أوبيتو%20(OBITO)" target="_blank" style="display:block; margin-top:12px; padding:10px 15px; background-color:#25D366; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold;">اطلب الآن</a>
-            </div>
-
-            <div class="item">
-                <img src="https://i.postimg.cc/Y2dWCVpG/IMG-20261028-WA0001.jpg" onclick="zoomImage(this.src)" alt="هودي توجي">
-                <h3>هودي توجي (SORCERER KILLER)</h3>
-                <p>ميلتون قطن 100% — تصميم حصري</p>
-<a href="https://wa.me/201221394660?text=السلام%20عليكم،%20عايز%20أطلب%20هودي%20أوبيتو%20(OBITO)" target="_blank" style="display:block; margin-top:12px; padding:10px 15px; background-color:#25D366; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold;">اطلب الآن</a>
-            </div>
-
-            <div class="item">
-                <img src="https://i.postimg.cc/vZVgXZ59/IMG-20261028-WA0002.jpg" onclick="zoomImage(this.src)" alt="هودي غوجو">
-                <h3>هودي غوجو (LIMITLESS)</h3>
-                <p>ميلتون قطن 100% — إصدار محدود</p>
-<a href="https://wa.me/201221394660?text=السلام%20عليكم،%20عايز%20أطلب%20هودي%20أوبيتو%20(OBITO)" target="_blank" style="display:block; margin-top:12px; padding:10px 15px; background-color:#25D366; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold;">اطلب الآن</a>
-            </div>
-
-            <div class="item">
-                <img src="https://i.postimg.cc/tTXsXdwh/IMG-20261028-WA0005.jpg" onclick="zoomImage(this.src)" alt="هودي جوجوتسو كايسن">
-                <h3>هودي جوجوتسو كايسن</h3>
-                <p>ميلتون قطن 100% — ستريت وير</p>
-<a href="https://wa.me/201221394660?text=السلام%20عليكم،%20عايز%20أطلب%20هودي%20أوبيتو%20(OBITO)" target="_blank" style="display:block; margin-top:12px; padding:10px 15px; background-color:#25D366; color:#ffffff; text-decoration:none; border-radius:8px; font-weight:bold;">اطلب الآن</a>
-            </div>
-        </div>
+    <div class="topbar-actions">
+      <button class="cart-btn" type="button" id="openCartBtn">
+        السلة 🛒 <span class="cart-badge" id="cartCount">0</span>
+      </button>
     </div>
+  </header>
 
-    <!-- نافذة تكبير الصورة -->
-    <div id="image-modal" class="modal hidden" onclick="closeZoom()">
-        <img id="modal-img" src="" alt="معاينة الصورة">
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h2>أحدث كوليكشن متاح الآن ✨</h2>
+        <p>اختر القسم اللي حابب تبدأ بيه واستكشف أحدث إصداراتنا أو كوليكشن الأنمي.</p>
+
+        <div class="actions">
+          <button class="btn active" type="button" id="latestTabBtn">أحدث كوليكشن ✨</button>
+          <button class="btn" type="button" id="animeTabBtn">الأنمي 🎌</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <span class="tag">New Drop</span>
+        <h3>Streetwear × Anime</h3>
+        <p>هوديات بجودة قطن 100% وطباعة عالية الجودة تدوم مع الغسيل المتكرر</p>
+      </div>
+    </section>
+
+    <!-- قسم أحدث كوليكشن -->
+    <section class="collection" id="latest-collection">
+      <div class="collection-header">
+        <h2 class="section-title">
+          أحدث كوليكشن
+          <span class="hint">(أحدث إصدارات تريند شو المتاحة الآن)</span>
+        </h2>
+      </div>
+
+      <div class="grid" id="latestGrid"></div>
+    </section>
+
+    <!-- قسم الأنمي -->
+    <section class="collection hidden" id="anime-collection">
+      <div class="collection-header">
+        <h2 class="section-title">
+          الأنمي
+          <span class="hint">(هتلاقي كل اللي بتدور علية في خيالك من عالم الأنمي)</span>
+        </h2>
+
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-chip active" data-filter="all" type="button">الكل (4)</button>
+          <button class="filter-chip" data-filter="naruto" type="button">ناروتو</button>
+          <button class="filter-chip" data-filter="jjk" type="button">جوجوتسو كايسن</button>
+        </div>
+      </div>
+
+      <div class="grid" id="productsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfv0IdjcKHJQAzlHD9MNkxy2tssMqJ-PEEb9gZZ0bq4QkxSZA/viewform?usp=header" target="_blank" rel="noopener">
+        نموذج تسجيل الطلبات 📋
+      </a>
+      <a class="footer-link wa-link" href="https://wa.me/201221394660" target="_blank" rel="noopener">
+        +201221394660
+      </a>
+      <a class="footer-link" href="https://instagram.com" target="_blank" rel="noopener">
+        متابعة انستجرام 📸
+      </a>
     </div>
+    <p>© 2026 تريند شو - Trend Show — جميع الحقوق محفوظة</p>
+  </footer>
 
-    <script>
-        function openAnime() {
-            document.getElementById("home-section").classList.add("hidden");
-            document.getElementById("anime-section").classList.remove("hidden");
-        }
+  <!-- Order Modal -->
+  <div class="modal-backdrop" id="orderModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="orderModalTitle">طلب منتج</h3>
+        <button class="close-btn" type="button" id="closeOrderModal">×</button>
+      </div>
+      <form id="orderForm">
+        <div class="form-group">
+          <label>اختر المقاس</label>
+          <div class="sizes" id="sizeOptions">
+            <button type="button" class="size-option" data-size="M">M</button>
+            <button type="button" class="size-option active" data-size="L">L</button>
+            <button type="button" class="size-option" data-size="XL">XL</button>
+            <button type="button" class="size-option" data-size="XXL">XXL</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="customerName">الاسم بالكامل</label>
+          <input type="text" id="customerName" required placeholder="اكتب اسمك" />
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">رقم الهاتف / واتساب</label>
+          <input type="tel" id="customerPhone" required placeholder="01xxxxxxxxx" />
+        </div>
+        <div class="form-group">
+          <label for="customerAddress">العنوان بالتفصيل</label>
+          <input type="text" id="customerAddress" required placeholder="المحافظة - المنطقة - الشارع" />
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitOrderBtn" style="width: 100%;">تأكيد الطلب الآن</button>
+      </form>
+    </div>
+  </div>
 
-        function openHome() {
-            document.getElementById("anime-section").classList.add("hidden");
-            document.getElementById("home-section").classList.remove("hidden");
-        }
+  <!-- Cart Modal -->
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>سلة المشتريات</h3>
+        <button class="close-btn" type="button" id="closeCartModal">×</button>
+      </div>
+      <div id="cartItemsContainer"></div>
+      <div id="cartCheckoutFields" style="margin-top: 12px;">
+        <div class="form-group">
+          <label for="cartCustomerName">الاسم بالكامل</label>
+          <input type="text" id="cartCustomerName" required placeholder="اكتب اسمك" />
+        </div>
+        <div class="form-group">
+          <label for="cartCustomerPhone">رقم الهاتف / واتساب</label>
+          <input type="tel" id="cartCustomerPhone" required placeholder="01xxxxxxxxx" />
+        </div>
+        <div class="form-group">
+          <label for="cartCustomerAddress">العنوان بالتفصيل</label>
+          <input type="text" id="cartCustomerAddress" required placeholder="المحافظة - المنطقة - الشارع" />
+        </div>
+      </div>
+      <div class="cart-total">
+        <span>الإجمالي:</span>
+        <span id="cartTotalPrice">0 ج.م</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="checkoutCartBtn" style="width: 100%; margin-top: 8px;">
+        إتمام الطلب من السلة
+      </button>
+    </div>
+  </div>
 
-        function zoomImage(src) {
-            document.getElementById("modal-img").src = src;
-            document.getElementById("image-modal").classList.remove("hidden");
-        }
+  <div class="toast" id="toast"></div>
 
-        function closeZoom() {
-            document.getElementById("image-modal").classList.add("hidden");
-        }
-    </script>
+  <script>
+    const latestProducts = [
+      {
+        id: "latest-1",
+        title: "هودي أحدث كوليكشن 1",
+        price: 670,
+        description: "ميلتون قطن 100% — طباعة عالية الجودة",
+        image: "https://i.postimg.cc/KYhvMbMT/IMG-20261019-WA0022.jpg"
+      },
+      {
+        id: "latest-2",
+        title: "هودي أحدث كوليكشن 2",
+        price: 670,
+        description: "ميلتون قطن 100% — ستريت وير",
+        image: "https://i.postimg.cc/KjjZ2v6h/IMG-20261019-WA0013.jpg"
+      },
+      {
+        id: "latest-3",
+        title: "هودي أحدث كوليكشن 3",
+        price: 680,
+        description: "ميلتون قطن 100% — تصميم حصري",
+        image: "https://i.postimg.cc/rs7L2GG7/IMG-20261019-WA0021.jpg"
+      },
+      {
+        id: "latest-4",
+        title: "هودي أحدث كوليكشن 4",
+        price: 680,
+        description: "ميلتون قطن 100% — إصدار جديد",
+        image: "https://i.postimg.cc/g2W2wdRw/IMG-20261019-WA0012.jpg"
+      },
+      {
+        id: "latest-5",
+        title: "هودي أحدث كوليكشن 5",
+        price: 690,
+        description: "ميلتون قطن 100% — طباعة عالية الجودة",
+        image: "https://i.postimg.cc/XJpjMvSX/IMG-20261019-WA0019.jpg"
+      }
+    ];
 
+    const animeProducts = [
+      {
+        id: "obito",
+        title: "هودي أوبيتو (OBITO)",
+        category: "naruto",
+        price: 650,
+        description: "ميلتون قطن 100% — طباعة عالية الجودة",
+        image: "https://i.postimg.cc/wMZsKJRm/IMG-20261028-WA0000.jpg"
+      },
+      {
+        id: "sorcerer-killer",
+        title: "هودي توجي (SORCERER KILLER)",
+        category: "jjk",
+        price: 680,
+        description: "ميلتون قطن 100% — تصميم حصري",
+        image: "https://i.postimg.cc/sX821zfr/IMG-20261028-WA0001.jpg"
+      },
+      {
+        id: "limitless",
+        title: "هودي غوجو (LIMITLESS)",
+        category: "jjk",
+        price: 700,
+        description: "ميلتون قطن 100% — إصدار محدود",
+        image: "https://i.postimg.cc/K4hvr5MS/IMG-20261028-WA0002.jpg"
+      },
+      {
+        id: "jujutsu",
+        title: "هودي جوجوتسو كايسن",
+        category: "jjk",
+        price: 660,
+        description: "ميلتون قطن 100% — ستريت وير",
+        image: "https://i.postimg.cc/fbzfZGRc/IMG-20261028-WA0005.jpg"
+      }
+    ];
+
+    const allProducts = [...latestProducts, ...animeProducts];
+
+    let currentFilter = "all";
+    let selectedProduct = null;
+    let selectedSize = "L";
+    let cart = [];
+
+    const latestGrid = document.getElementById("latestGrid");
+    const productsGrid = document.getElementById("productsGrid");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 3000);
+    }
+
+    function createProductCardHtml(product) {
+      return `
+        <article class="product" data-id="${product.id}">
+          <img src="${product.image}" alt="${product.title}" loading="lazy" />
+          <div class="product-meta">
+            <h3>${product.title}</h3>
+            <span class="price">${product.price} ج.م</span>
+          </div>
+          <p>${product.description}</p>
+          <div class="product-actions">
+            <button class="btn btn-primary order-now-btn" type="button" data-product-id="${product.id}">
+              اطلب الآن
+            </button>
+            <button class="btn add-cart-btn" type="button" data-product-id="${product.id}" title="أضف إلى السلة">
+              + السلة
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindCardButtons() {
+      document.querySelectorAll(".order-now-btn").forEach((btn) => {
+        btn.onclick = () => openOrderModal(btn.dataset.productId);
+      });
+
+      document.querySelectorAll(".add-cart-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const prod = allProducts.find((p) => p.id === btn.dataset.productId);
+          if (prod) addToCart(prod, "L");
+        };
+      });
+    }
+
+    function renderLatestProducts() {
+      latestGrid.innerHTML = latestProducts.map(createProductCardHtml).join("");
+      bindCardButtons();
+    }
+
+    function renderAnimeProducts() {
+      const filtered = currentFilter === "all"
+        ? animeProducts
+        : animeProducts.filter((p) => p.category === currentFilter);
+
+      productsGrid.innerHTML = filtered.map(createProductCardHtml).join("");
+      bindCardButtons();
+    }
+
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFilter = chip.dataset.filter;
+        renderAnimeProducts();
+      });
+    });
+
+    const latestTabBtn = document.getElementById("latestTabBtn");
+    const animeTabBtn = document.getElementById("animeTabBtn");
+    const latestSection = document.getElementById("latest-collection");
+    const animeSection = document.getElementById("anime-collection");
+
+    function showSection(sectionName) {
+      if (sectionName === "latest") {
+        latestTabBtn.classList.add("active");
+        animeTabBtn.classList.remove("active");
+        latestSection.classList.remove("hidden");
+        animeSection.classList.add("hidden");
+      } else {
+        animeTabBtn.classList.add("active");
+        latestTabBtn.classList.remove("active");
+        animeSection.classList.remove("hidden");
+        latestSection.classList.add("hidden");
+      }
+    }
+
+    latestTabBtn.addEventListener("click", () => showSection("latest"));
+    animeTabBtn.addEventListener("click", () => showSection("anime"));
+
+    const orderModal = document.getElementById("orderModal");
+    const orderModalTitle = document.getElementById("orderModalTitle");
+
+    function openOrderModal(productId) {
+      selectedProduct = allProducts.find((p) => p.id === productId);
+      if (!selectedProduct) return;
+      orderModalTitle.textContent = `طلب: ${selectedProduct.title} (${selectedProduct.price} ج.م)`;
+      orderModal.classList.add("open");
+    }
+
+    document.getElementById("closeOrderModal").addEventListener("click", () => {
+      orderModal.classList.remove("open");
+    });
+
+    orderModal.addEventListener("click", (e) => {
+      if (e.target === orderModal) orderModal.classList.remove("open");
+    });
+
+    document.querySelectorAll(".size-option").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        document.querySelectorAll(".size-option").forEach((o) => o.classList.remove("active"));
+        opt.classList.add("active");
+        selectedSize = opt.dataset.size;
+      });
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      showToast(`تم تسجيل طلبك لـ ${selectedProduct.title} (مقاس ${selectedSize}) باسم ${name} ✅`);
+      e.target.reset();
+      orderModal.classList.remove("open");
+    });
+
+    const cartModal = document.getElementById("cartModal");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const cartTotalPrice = document.getElementById("cartTotalPrice");
+    const cartCount = document.getElementById("cartCount");
+
+    function addToCart(product, size) {
+      cart.push({ ...product, size, cartItemId: Date.now() + Math.random() });
+      updateCartUI();
+      showToast(`تمت إضافة "${product.title}" إلى السلة 🛒`);
+    }
+
+    function removeFromCart(cartItemId) {
+      cart = cart.filter((item) => item.cartItemId !== cartItemId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      cartCount.textContent = cart.length;
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      cartTotalPrice.textContent = `${total} ج.م`;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `<p style="color: var(--muted); text-align: center;">السلة فارغة حالياً.</p>`;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = cart.map((item) => `
+        <div class="cart-item">
+          <div>
+            <div class="cart-item-title">${item.title}</div>
+            <div class="cart-item-sub">المقاس: ${item.size} — السعر: ${item.price} ج.م</div>
+          </div>
+          <button type="button" class="remove-btn" onclick="removeFromCart(${item.cartItemId})">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      updateCartUI();
+      cartModal.classList.add("open");
+    });
+
+    document.getElementById("closeCartModal").addEventListener("click", () => {
+      cartModal.classList.remove("open");
+    });
+
+    cartModal.addEventListener("click", (e) => {
+      if (e.target === cartModal) cartModal.classList.remove("open");
+    });
+
+    document.getElementById("checkoutCartBtn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        showToast("أضف منتجات للسلة أولاً");
+        return;
+      }
+      cart = [];
+      updateCartUI();
+      cartModal.classList.remove("open");
+      showToast("تم إرسال طلب السلة بنجاح! سنتواصل معك قريباً 🎉");
+    });
+
+    renderLatestProducts();
+    renderAnimeProducts();
+    updateCartUI();
+  </script>
 </body>
 </html>
